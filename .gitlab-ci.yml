@@ -1,5 +1,31 @@
 stages:
+  - test
+  - style
   - release
+
+tests:
+  stage: test
+  image: golang:1.26
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+  script:
+    - go test -cover ./...
+    - go install github.com/securego/gosec/v2/cmd/gosec@latest
+    - gosec ./...
+
+styles:
+  stage: style
+  image: golang:1.26
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+  script:
+      - go install honnef.co/go/tools/cmd/staticcheck@latest
+      - test -z "$(go fmt ./...)"
+      - staticcheck ./...
 
 release:
   stage: release
