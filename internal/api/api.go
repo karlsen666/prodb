@@ -11,6 +11,7 @@ import (
 
 const (
 	baseURL        = "https://www.protondb.com"
+	steamURL       = "https://steamcommunity.com"
 	requestTimeout = 10 * time.Second
 )
 
@@ -49,7 +50,7 @@ func buildURL(endpoint EndpointType, value string) (string, error) {
 		return fmt.Sprintf("%s/data/counts.json", baseURL), nil
 
 	case EndpointSearch:
-		return fmt.Sprintf("https://steamcommunity.com/actions/SearchApps/%s", url.PathEscape(value)), nil
+		return fmt.Sprintf("%s/actions/SearchApps/%s", steamURL, url.PathEscape(value)), nil
 
 	default:
 		return "", fmt.Errorf("unknown endpoint type: %s", endpoint)

@@ -9,54 +9,54 @@ import (
 
 // GameReports displays ProtonDB reports for a game.
 // The limit parameter controls the maximum number of reports displayed.
-func GameReports(apiReports models.GameAPIResponse, limit int) {
+func GameReports(reportResponse models.GameAPIResponse, limit int) {
 
-	for _, apiReports := range apiReports.Reports[:limit] {
+	for _, report := range reportResponse.Reports[:limit] {
 		fmt.Printf("\n----------------------------------------------------------\n")
-		utils.PrintIfSet("Nickname", apiReports.Contributor.Steam.Nickname)
+		utils.PrintIfSet("Nickname", report.Contributor.Steam.Nickname)
 		fmt.Println("----------------------------")
-		utils.PrintIfSet("Launcher", apiReports.Responses.Launcher)
+		utils.PrintIfSet("Launcher", report.Responses.Launcher)
 		fmt.Println("")
-		utils.PrintIfSet("Launch Options", apiReports.Responses.LaunchOptions)
+		utils.PrintIfSet("Launch Options", report.Responses.LaunchOptions)
 
 		// Safe Check for FollowUp
 		fmt.Println("")
 		fmt.Println("Follow Up:")
-		if apiReports.Responses.FollowUp != nil {
-			utils.PrintIfSet("    Stability", apiReports.Responses.FollowUp.StabilityFaults)
-			utils.PrintIfSet("    Performance", apiReports.Responses.FollowUp.PerformanceFaults)
+		if report.Responses.FollowUp != nil {
+			utils.PrintIfSet("    Stability", report.Responses.FollowUp.StabilityFaults)
+			utils.PrintIfSet("    Performance", report.Responses.FollowUp.PerformanceFaults)
 		}
 
 		// Safe Check for Notes
 		fmt.Println("Notes:")
-		if apiReports.Responses.Notes != nil {
-			utils.PrintIfSet("    Launcher", apiReports.Responses.Notes.Launcher)
-			utils.PrintIfSet("    Customizations", apiReports.Responses.Notes.CustomizationsUsed)
-			utils.PrintIfSet("    Stability Faults", apiReports.Responses.Notes.StabilityFaults)
-			utils.PrintIfSet("    Performance Faults", apiReports.Responses.Notes.PerformanceFaults)
-			utils.PrintIfSet("    Windowing Faults", apiReports.Responses.Notes.WindowingFaults)
-			utils.PrintIfSet("    Verdict", apiReports.Responses.Notes.Verdict)
-			utils.PrintIfSet("    Significant Bugs", apiReports.Responses.Notes.SignificantBugs)
+		if report.Responses.Notes != nil {
+			utils.PrintIfSet("    Launcher", report.Responses.Notes.Launcher)
+			utils.PrintIfSet("    Customizations", report.Responses.Notes.CustomizationsUsed)
+			utils.PrintIfSet("    Stability Faults", report.Responses.Notes.StabilityFaults)
+			utils.PrintIfSet("    Performance Faults", report.Responses.Notes.PerformanceFaults)
+			utils.PrintIfSet("    Windowing Faults", report.Responses.Notes.WindowingFaults)
+			utils.PrintIfSet("    Verdict", report.Responses.Notes.Verdict)
+			utils.PrintIfSet("    Significant Bugs", report.Responses.Notes.SignificantBugs)
 		}
 
 		fmt.Println("")
-		utils.PrintIfSet("Proton Version", apiReports.Responses.ProtonVersion)
-		utils.PrintIfSet("Custom Proton Version", apiReports.Responses.CustomProtonVersion)
+		utils.PrintIfSet("Proton Version", report.Responses.ProtonVersion)
+		utils.PrintIfSet("Custom Proton Version", report.Responses.CustomProtonVersion)
 
 		fmt.Println("")
-		utils.PrintIfSet("Stability Faults", apiReports.Responses.StabilityFaults)
-		utils.PrintIfSet("Verdict", apiReports.Responses.StabilityFaults)
+		utils.PrintIfSet("Stability Faults", report.Responses.StabilityFaults)
+		utils.PrintIfSet("Verdict", report.Responses.StabilityFaults)
 
 		fmt.Println("")
-		utils.PrintIfSet("Concluding Notes", apiReports.Responses.ConcludingNotes)
+		utils.PrintIfSet("Concluding Notes", report.Responses.ConcludingNotes)
 		fmt.Println("")
 		fmt.Println("Hardware:")
-		fmt.Println("    CPU:", apiReports.Device.Inferred.Steam.CPU)
-		fmt.Println("    GPU:", apiReports.Device.Inferred.Steam.GPU)
-		fmt.Println("    GPU Driver:", apiReports.Device.Inferred.Steam.GPUDriver)
-		fmt.Println("    Kernel:", apiReports.Device.Inferred.Steam.Kernel)
-		fmt.Println("    OS:", apiReports.Device.Inferred.Steam.OS)
-		fmt.Println("    xWindowManager:", apiReports.Device.Inferred.Steam.XWindowManager)
+		fmt.Println("    CPU:", report.Device.Inferred.Steam.CPU)
+		fmt.Println("    GPU:", report.Device.Inferred.Steam.GPU)
+		fmt.Println("    GPU Driver:", report.Device.Inferred.Steam.GPUDriver)
+		fmt.Println("    Kernel:", report.Device.Inferred.Steam.Kernel)
+		fmt.Println("    OS:", report.Device.Inferred.Steam.OS)
+		fmt.Println("    xWindowManager:", report.Device.Inferred.Steam.XWindowManager)
 		fmt.Println("")
 	}
 
