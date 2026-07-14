@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"time"
 )
 
@@ -13,18 +14,15 @@ const (
 	requestTimeout = 10 * time.Second
 )
 
-// protonClient is the HTTP client used for ProtonDB requests.
+// protonClient is the HTTP client used for ProtonDB and Steam requests.
 var protonClient = &http.Client{
 	Timeout: requestTimeout,
 }
 
-// EndpointType defines the available ProtonDB API endpoint types.
+// EndpointType defines the available API endpoint types used by the application.
 type EndpointType string
 
 const (
-	// EndpointSteamDetails retrieves Steam store information through the ProtonDB proxy endpoint.
-	EndpointSteamDetails EndpointType = "steam_details"
-
 	// EndpointReportsPC retrieves ProtonDB PC reports.
 	EndpointReportsPC EndpointType = "reports_pc"
 
@@ -33,22 +31,25 @@ const (
 
 	// EndpointCounts retrieves global ProtonDB report counters.
 	EndpointCounts EndpointType = "counts"
+
+	// EndpointSearch retrieves Steam application IDs and titles matching a search query.
+	EndpointSearch EndpointType = "search"
 )
 
-// buildURL creates a ProtonDB API URL based on the provided endpoint type and application ID.
-func buildURL(endpoint EndpointType, appID string) (string, error) {
+// buildURL creates an API URL based on the endpoint type and provided value.
+func buildURL(endpoint EndpointType, value string) (string, error) {
 	switch endpoint {
-	case EndpointSteamDetails:
-		return fmt.Sprintf("%s/proxy/steam/api/appdetails?appids=%s", baseURL, appID), nil
-
 	case EndpointReportsPC:
-		return fmt.Sprintf("%s/data/reports/pc/app/%s.json", baseURL, appID), nil
+		return fmt.Sprintf("%s/data/reports/pc/app/%s.json", baseURL, value), nil
 
 	case EndpointSummary:
-		return fmt.Sprintf("%s/api/v1/reports/summaries/%s.json", baseURL, appID), nil
+		return fmt.Sprintf("%s/api/v1/reports/summaries/%s.json", baseURL, value), nil
 
 	case EndpointCounts:
 		return fmt.Sprintf("%s/data/counts.json", baseURL), nil
+
+	case EndpointSearch:
+		return fmt.Sprintf("https://steamcommunity.com/actions/SearchApps/%s", url.PathEscape(value)), nil
 
 	default:
 		return "", fmt.Errorf("unknown endpoint type: %s", endpoint)
@@ -86,13 +87,14 @@ func decode(body []byte, target any) error {
 	return nil
 }
 
-// FetchProtonData fetches and decodes data from ProtonDB.
+// FetchAPIData fetches and decodes data from a configured API endpoint.
 //
-// The endpoint parameter specifies which ProtonDB API endpoint to query.
-// The appID parameter is the Steam application ID when required by the endpoint.
+// The endpoint parameter specifies which API endpoint to query.
+// The value parameter contains the data required by the endpoint,
+// such as a Steam AppID, report ID, or search query.
 // The target parameter must be a pointer to the destination value.
-func FetchProtonData(endpoint EndpointType, appID string, target any) error {
-	url, err := buildURL(endpoint, appID)
+func FetchAPIData(endpoint EndpointType, value string, target any) error {
+	url, err := buildURL(endpoint, value)
 	if err != nil {
 		return err
 	}
