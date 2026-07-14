@@ -1,18 +1,5 @@
 package models
 
-// SteamAPIResponse represents the response returned by the ProtonDB Steam API proxy.
-type SteamAPIResponse struct {
-	Success bool            `json:"success"`
-	Data    SteamAppDetails `json:"data"`
-}
-
-// SteamAppDetails contains basic information about a Steam application.
-type SteamAppDetails struct {
-	AppType    string `json:"type"`
-	GameTitle  string `json:"name"`
-	SteamAppID int64  `json:"steam_appid"`
-}
-
 // GameSummary contains the aggregated ProtonDB rating information for a game.
 type GameSummary struct {
 	Score        float64 `json:"score"`
@@ -132,4 +119,10 @@ type SteamDevice struct {
 type ProtonDBCounts struct {
 	TotalReports int64 `json:"reports"`
 	Timestamp    int64 `json:"timestamp"`
+}
+
+// SearchResult represents a Steam application returned by the Steam Community search endpoint.
+type SearchResult struct {
+	AppID string `json:"appid"`
+	Name  string `json:"name"`
 }

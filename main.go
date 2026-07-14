@@ -15,26 +15,29 @@ import (
 // }
 
 func main() {
+
+	//Only testing as of now
+
 	appID := "3159330" // Assassin's Creed Shadows
 
 	fmt.Printf("Fetching data for App ID: %s\n\n", appID)
 
-	// 1. Fetch Steam Details
-	// Note: Steam API returns map[string]SteamRoot, so you might need a map[string]YourStruct
-	fmt.Println("1. Fetching Steam App Details...")
+	//1. Steam Search for gametitle
+	var titleSearch = "assassin"
+	fmt.Println("1. Fetching data from steamcommunity game search")
 
-	var steamResp map[string]models.SteamAPIResponse
-	err := api.FetchProtonData(api.EndpointSteamDetails, appID, &steamResp)
+	var results []models.SearchResult
+	err := api.FetchAPIData(api.EndpointSearch, titleSearch, &results)
 	if err != nil {
-		fmt.Println("Steam Error:", err)
+		fmt.Println("Steamcommunity error:", err)
 	}
 
-	display.SteamGameDetails(steamResp, appID)
+	display.SteamSearch(results)
 
 	// 2. Fetch Summary
 	fmt.Println("\n2. Fetching Game Summary...")
 	var summary models.GameSummary
-	err = api.FetchProtonData(api.EndpointSummary, appID, &summary)
+	err = api.FetchAPIData(api.EndpointSummary, appID, &summary)
 	if err != nil {
 		fmt.Println("Summary Error:", err)
 	}
@@ -44,7 +47,7 @@ func main() {
 	// 3. Fetch Counts (No AppID needed, pass empty string)
 	fmt.Println("\n3. Fetching Global Counts...")
 	var counts models.ProtonDBCounts
-	err = api.FetchProtonData(api.EndpointCounts, "", &counts)
+	err = api.FetchAPIData(api.EndpointCounts, "", &counts)
 	if err != nil {
 		fmt.Println("Counts Error:", err)
 	}
@@ -61,7 +64,7 @@ func main() {
 		return
 	}
 	fileID := utils.GenerateReportFileID(appIDint, counts, 1)
-	err = api.FetchProtonData(api.EndpointReportsPC, fileID, &reports)
+	err = api.FetchAPIData(api.EndpointReportsPC, fileID, &reports)
 	if err != nil {
 		fmt.Println("Reports Error:", err)
 	}
