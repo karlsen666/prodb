@@ -7,6 +7,8 @@ import (
 	"github.com/karlsen666/prodb/internal/utils"
 )
 
+// GameReports displays ProtonDB reports for a game.
+// The limit parameter controls the maximum number of reports displayed.
 func GameReports(apiReports models.GameAPIResponse, limit int) {
 
 	for _, apiReports := range apiReports.Reports[:limit] {
