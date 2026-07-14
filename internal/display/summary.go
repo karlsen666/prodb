@@ -7,9 +7,9 @@ import (
 )
 
 // Summary displays the ProtonDB summary information for a game.
-func Summary(apiResponse models.GameSummary) {
-	fmt.Println("Score:", apiResponse.Score)
-	fmt.Println("Tier:", apiResponse.Tier)
-	fmt.Println("Trending Tier:", apiResponse.TrendingTier)
-	fmt.Println("Total Reports:", apiResponse.TotalReports)
+func Summary(summary models.GameSummary) {
+	fmt.Println("Score:", summary.Score)
+	fmt.Println("Tier:", summary.Tier)
+	fmt.Println("Trending Tier:", summary.TrendingTier)
+	fmt.Println("Total Reports:", summary.TotalReports)
 }
