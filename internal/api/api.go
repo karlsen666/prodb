@@ -58,8 +58,8 @@ func buildURL(endpoint EndpointType, value string) (string, error) {
 }
 
 // fetch performs an HTTP GET request and returns the response body as bytes.
-func fetch(url string) ([]byte, error) {
-	resp, err := protonClient.Get(url)
+func fetch(endpointURL string) ([]byte, error) {
+	resp, err := protonClient.Get(endpointURL)
 	if err != nil {
 		return nil, fmt.Errorf("request failed: %w", err)
 	}
@@ -95,15 +95,20 @@ func decode(body []byte, target any) error {
 // such as a Steam AppID, report ID, or search query.
 // The target parameter must be a pointer to the destination value.
 func FetchAPIData(endpoint EndpointType, value string, target any) error {
-	url, err := buildURL(endpoint, value)
+	endpointURL, err := buildURL(endpoint, value)
 	if err != nil {
 		return err
 	}
 
-	body, err := fetch(url)
+	body, err := fetch(endpointURL)
 	if err != nil {
 		return err
 	}
 
 	return decode(body, target)
+}
+
+// GetProtonDBURL creates the ProtonDB game page URL for a Steam AppID.
+func GetProtonDBURL(appID string) string {
+	return baseURL + "/app/" + appID
 }
