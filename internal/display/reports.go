@@ -9,7 +9,11 @@ import (
 
 // GameReports displays ProtonDB reports for a game.
 // The limit parameter controls the maximum number of reports displayed.
-func GameReports(reportResponse models.GameAPIResponse, limit int) {
+func GameReports(url string, reportResponse models.GameAPIResponse, limit int) {
+	fmt.Println("")
+	URL(url)
+	fmt.Println("")
+	fmt.Println("Game Reports...")
 
 	for _, report := range reportResponse.Reports[:limit] {
 		fmt.Printf("\n----------------------------------------------------------\n")
